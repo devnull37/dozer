@@ -1,0 +1,82 @@
+app_name: credit-card-recommender
+version: 1
+
+api:
+  rest:
+    enabled: true
+    port: 8080
+    host: "0.0.0.0"
+    cors: true
+  grpc:
+    enabled: true
+    port: 50051
+    host: "0.0.0.0"
+    cors: true
+    web: true
+  app_grpc:
+    port: 50053
+    host: "0.0.0.0"
+  pgwire:
+    enabled: false
+
+connections:
+  - name: banking
+    config: !Postgres
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      database: ${POSTGRES_DATABASE}
+      schema: public
+
+sources:
+  - name: customer_profiles
+    table_name: customer_profiles
+    connection: banking
+    columns:
+      - customer_id
+      - full_name
+      - income_band
+      - city
+      - current_card
+      - credit_limit
+  - name: card_transactions
+    table_name: card_transactions
+    connection: banking
+    columns:
+      - transaction_id
+      - customer_id
+      - merchant
+      - category
+      - amount_cents
+      - transaction_ts
+
+sql: |
+  select
+    c.customer_id,
+    c.full_name,
+    c.income_band,
+    c.city,
+    c.current_card,
+    c.credit_limit,
+    coalesce(t.total_spend_cents, 0) as total_spend_cents,
+    coalesce(t.transaction_count, 0) as transaction_count,
+    t.last_transaction_ts
+  from customer_profiles c
+  left join (
+    select
+      customer_id,
+      sum(amount_cents) as total_spend_cents,
+      count(*) as transaction_count,
+      max(transaction_ts) as last_transaction_ts
+    from card_transactions
+    group by customer_id
+  ) t on c.customer_id = t.customer_id
+
+sinks:
+  - name: customer_profile_enriched
+    config: !Dummy
+      table_name: customer_profile_enriched
+  - name: recent_transactions
+    config: !Dummy
+      table_name: card_transactions

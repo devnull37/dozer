@@ -1,0 +1,38 @@
+[
+  {
+    "id": "travel-plus",
+    "name": "Travel Plus",
+    "annual_fee": "AED 650",
+    "ideal_customer": "Frequent flyers and premium travel spenders",
+    "benefits": [
+      "3x points on flights and hotels",
+      "Airport lounge access",
+      "Travel insurance and concierge support"
+    ],
+    "description": "Best for customers who spend heavily on flights, hotels, and airport services."
+  },
+  {
+    "id": "cashback-flex",
+    "name": "Cashback Flex",
+    "annual_fee": "AED 0",
+    "ideal_customer": "Everyday spenders who want simple rewards",
+    "benefits": [
+      "Unlimited cashback on groceries and fuel",
+      "No annual fee",
+      "Instant cashback credit"
+    ],
+    "description": "Best for customers who prefer direct cashback instead of points."
+  },
+  {
+    "id": "premium-points",
+    "name": "Premium Points",
+    "annual_fee": "AED 1200",
+    "ideal_customer": "High-income customers who want flexible rewards",
+    "benefits": [
+      "2x points on dining and lifestyle",
+      "Priority customer support",
+      "Transfer points to airline partners"
+    ],
+    "description": "Best for customers with broad spend who want flexible rewards and premium service."
+  }
+]

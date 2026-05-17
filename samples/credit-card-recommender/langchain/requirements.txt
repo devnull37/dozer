@@ -1,0 +1,7 @@
+chromadb>=0.5.5
+langchain>=0.2.14
+langchain-core>=0.2.38
+langchain-chroma>=0.1.4
+langchain-openai>=0.1.20
+python-dotenv>=1.0.1
+requests>=2.32.3
